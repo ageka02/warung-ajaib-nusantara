@@ -1,0 +1,1324 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153f32">
+  <title>Warung Ajaib Nusantara</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20372d;
+      --green: #1d5c43;
+      --green-dark: #153f32;
+      --green-light: #e4f2dc;
+      --cream: #fff9e9;
+      --paper: #fffdf6;
+      --orange: #e77737;
+      --yellow: #f5ca55;
+      --red: #d65b47;
+      --muted: #718074;
+      --line: #e8dfc7;
+      --shadow: 0 12px 30px rgba(62, 54, 29, .12);
+      font-family: "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 10% 12%, rgba(245, 202, 85, .24), transparent 28rem),
+        radial-gradient(ellipse at 95% 70%, rgba(105, 166, 100, .15), transparent 34rem),
+        #f6f0dc;
+    }
+    button { font: inherit; }
+    button:focus-visible { outline: 4px solid #2689cf; outline-offset: 3px; }
+    .app-shell { max-width: 1440px; margin: auto; padding: 18px 26px 34px; }
+
+    .topbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 13px 20px;
+      color: #fffdf5;
+      background: var(--green-dark);
+      border: 3px solid #244c3d;
+      border-radius: 22px;
+      box-shadow: 0 7px 0 #0f3328, var(--shadow);
+    }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .brand-mark {
+      width: 48px; height: 48px; flex: 0 0 48px;
+      display: grid; place-items: center;
+      background: var(--yellow); border-radius: 16px;
+      color: var(--green-dark); font-size: 26px;
+      box-shadow: inset 0 -4px 0 rgba(98, 68, 8, .14);
+    }
+    .brand h1 { margin: 0; font-size: clamp(17px, 2.4vw, 25px); line-height: 1.05; letter-spacing: -.5px; }
+    .brand p { margin: 5px 0 0; color: #c9dbc6; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .hud { display: flex; align-items: center; gap: 9px; }
+    .hud-pill {
+      min-width: 82px; padding: 8px 12px; text-align: center;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16);
+      border-radius: 14px; font-size: 12px; color: #dbe8d5; font-weight: 800;
+    }
+    .hud-pill strong { display: block; color: white; font-size: 18px; line-height: 1.2; }
+    .hud-pill.coins strong { color: #ffda69; }
+    .soundless-timer { display: none; }
+
+    .welcome {
+      margin-top: 20px; padding: 24px;
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+      gap: 24px; align-items: center;
+      background: var(--paper); border: 2px solid #ede2c5; border-radius: 26px; box-shadow: var(--shadow);
+      overflow: hidden; position: relative;
+    }
+    .welcome::after {
+      content: ""; position: absolute; width: 230px; height: 230px; right: 24%; top: -150px;
+      border-radius: 50%; background: rgba(245,202,85,.2); pointer-events: none;
+    }
+    .eyebrow { color: var(--orange); font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .welcome h2 { margin: 8px 0 10px; max-width: 640px; color: var(--green-dark); font-size: clamp(30px, 5vw, 54px); line-height: .98; letter-spacing: -1.6px; }
+    .welcome .intro { max-width: 570px; color: #637366; font-size: 16px; line-height: 1.6; margin: 0; }
+    .welcome-art {
+      min-height: 190px; display: grid; place-items: center; position: relative;
+      background: linear-gradient(145deg, #f8eab9, #e5f1d7); border-radius: 22px;
+      border: 2px dashed #d1d8ab;
+    }
+    .art-dish { font-size: clamp(72px, 10vw, 112px); filter: drop-shadow(0 10px 6px rgba(74,70,42,.16)); }
+    .art-spark { position: absolute; font-size: 28px; }
+    .art-spark.one { top: 24px; left: 24px; color: var(--orange); }
+    .art-spark.two { top: 35px; right: 30px; color: #80a644; }
+    .art-spark.three { bottom: 20px; right: 25%; color: #d99f2c; }
+
+    .game-layout {
+      display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(360px, .86fr);
+      gap: 18px; margin-top: 18px; align-items: start;
+    }
+    .panel {
+      background: var(--paper); border: 2px solid #ede2c5; border-radius: 22px;
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .panel-heading {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px 19px 13px; border-bottom: 1px solid #eee7d4;
+    }
+    .panel-heading h2 { margin: 0; font-size: 18px; color: var(--green-dark); }
+    .panel-heading .sub { margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .small-badge { border-radius: 999px; padding: 7px 10px; color: #775b13; background: #fff1bd; font-size: 11px; font-weight: 900; white-space: nowrap; }
+
+    .restaurant {
+      min-height: 440px; padding: 22px 18px 19px;
+      background:
+        linear-gradient(0deg, rgba(216, 189, 133, .18), rgba(216, 189, 133, .18)),
+        repeating-linear-gradient(90deg, transparent 0 54px, rgba(140,113,70,.05) 54px 56px),
+        #f6efdb;
+      position: relative;
+    }
+    .restaurant::before {
+      content: "WARUNG • MAKANAN RUMAHAN • SEJAK PAGI";
+      position: absolute; top: 13px; left: 50%; transform: translateX(-50%);
+      padding: 7px 13px; border: 2px solid #cf9a43; border-radius: 8px;
+      background: #fff4d2; color: #795727; font-size: 10px; font-weight: 900; letter-spacing: .12em;
+      white-space: nowrap;
+    }
+    .string-lights { position: absolute; top: 0; left: 13%; right: 13%; height: 17px; border-top: 2px solid #bca879; border-radius: 50%; }
+    .string-lights::before, .string-lights::after { content: "●  ●  ●  ●  ●  ●  ●"; position: absolute; top: -9px; left: 0; width: 100%; color: #f0bf48; font-size: 11px; letter-spacing: 12px; text-align: center; }
+    .customer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; padding-top: 51px; }
+    .seat {
+      min-height: 284px; position: relative; padding: 12px 10px 13px;
+      text-align: center; background: rgba(255,253,246,.87);
+      border: 2px solid #e8d9b8; border-radius: 20px;
+      box-shadow: 0 5px 0 rgba(111,86,47,.1);
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    button.seat { color: inherit; cursor: pointer; }
+    button.seat:hover { transform: translateY(-3px); border-color: #bf9b52; }
+    .seat.active { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(231,119,55,.18), 0 5px 0 rgba(111,86,47,.1); }
+    .seat.empty { display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(255,253,246,.38); border-style: dashed; color: #9c9b82; }
+    .seat.empty .empty-icon { font-size: 46px; opacity: .7; }
+    .seat.empty p { margin: 8px 0 0; font-weight: 800; font-size: 12px; }
+    .guest { font-size: 52px; line-height: 1.15; filter: drop-shadow(0 4px 2px rgba(61,56,39,.12)); }
+    .guest-name { margin-top: 3px; color: #596b58; font-weight: 900; font-size: 12px; }
+    .order-bubble {
+      margin: 9px auto 8px; padding: 7px 7px 8px; width: 100%;
+      background: white; border: 1px solid #ebdfc6; border-radius: 12px;
+      box-shadow: 0 2px 0 rgba(65,49,22,.05);
+    }
+    .order-food { font-size: 25px; line-height: 1; }
+    .order-name { margin-top: 4px; font-size: 11px; font-weight: 900; }
+    .order-label { margin-top: 3px; color: #899184; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; }
+    .patience-head { display: flex; justify-content: space-between; gap: 4px; margin: 7px 1px 5px; color: #7d8277; font-size: 9px; font-weight: 900; text-transform: uppercase; }
+    .bar-track { height: 9px; overflow: hidden; border-radius: 99px; background: #e8e4d7; }
+    .bar-fill { height: 100%; width: 100%; border-radius: inherit; background: #73ad58; transition: width .15s linear, background .2s ease; }
+    .seat.is-impatient .bar-fill { background: #e5a331; }
+    .seat.is-urgent .bar-fill { background: #d95c49; }
+    .seat-status { min-height: 16px; margin-top: 7px; color: #9b613d; font-size: 10px; font-weight: 900; }
+    .table-edge {
+      margin: 14px auto 0; height: 17px; width: 88%; border-radius: 8px 8px 14px 14px;
+      background: #bc8550; box-shadow: 0 6px 0 #986642;
+    }
+    .dirty-tag { display: inline-block; margin-top: 5px; padding: 3px 7px; border-radius: 99px; color: #744f2c; background: #e9c796; font-size: 9px; font-weight: 900; }
+    .clean-btn {
+      min-height: 40px; margin-top: 9px; padding: 7px 10px; border: 0; border-radius: 11px;
+      background: #dff0d6; color: #285d38; font-size: 11px; font-weight: 900; cursor: pointer;
+    }
+    .clean-btn:disabled { opacity: .48; cursor: not-allowed; }
+
+    .kitchen { margin-top: 16px; }
+    .kitchen-body { padding: 16px 18px 18px; }
+    .kitchen-top { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 14px; }
+    .prep-box, .stove-box {
+      border: 2px solid #e8dfc7; border-radius: 17px; padding: 13px; background: #fffaf0;
+    }
+    .prep-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .prep-top strong, .stove-box strong { color: var(--green-dark); font-size: 13px; }
+    .selected-count { color: #849080; font-size: 10px; font-weight: 800; }
+    .ingredient-slots { display: flex; gap: 6px; margin-top: 10px; min-height: 48px; align-items: center; }
+    .slot { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: #f1ecde; border: 1px dashed #c9c0a9; font-size: 22px; }
+    .slot.filled { background: #e7f2dc; border: 1px solid #bdd4ae; }
+    .slot-hint { color: #989988; font-size: 10px; font-weight: 700; }
+    .stove-box { text-align: center; background: #f9edd8; }
+    .stove-emoji { font-size: 34px; line-height: 1.2; }
+    .stove-box .bar-track { margin-top: 9px; height: 10px; }
+    .cook-label { min-height: 15px; margin-top: 5px; color: #9a6a2a; font-size: 10px; font-weight: 900; }
+    .ingredient-title { margin: 16px 0 9px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .ingredient-title strong { font-size: 13px; color: var(--green-dark); }
+    .ingredient-title span { font-size: 10px; color: #899184; font-weight: 700; }
+    .ingredient-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .ingredient {
+      min-height: 70px; padding: 7px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      border: 2px solid #eadfc5; border-radius: 14px; background: white; color: var(--ink); cursor: pointer;
+      transition: transform .13s ease, border-color .13s ease, background .13s ease;
+    }
+    .ingredient:hover:not(:disabled) { transform: translateY(-2px); border-color: #b7c990; }
+    .ingredient.selected { background: #eff6e7; border-color: #79a85c; box-shadow: inset 0 -3px 0 rgba(68,120,54,.12); }
+    .ingredient.suggested { border-color: #e4ad43; background: #fff6d8; }
+    .ingredient.suggested:not(.selected)::after { content: "RESEP"; color: #96671c; font-size: 7px; font-weight: 1000; letter-spacing: .05em; }
+    .ingredient:disabled { opacity: .43; cursor: not-allowed; }
+    .ingredient .emoji { font-size: 25px; line-height: 1; }
+    .ingredient .name { font-size: 9px; font-weight: 900; }
+    .kitchen-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 13px; }
+    .action-btn {
+      min-height: 49px; padding: 10px 13px; border: 0; border-radius: 14px;
+      cursor: pointer; font-size: 13px; font-weight: 900; transition: filter .15s ease, transform .15s ease;
+    }
+    .action-btn:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-2px); }
+    .action-btn:active:not(:disabled), .clean-btn:active { transform: translateY(1px); }
+    .action-btn:disabled { opacity: .48; cursor: not-allowed; }
+    .cook-btn { background: var(--orange); color: white; box-shadow: 0 4px 0 #bd592e; }
+    .serve-btn { background: var(--green); color: white; box-shadow: 0 4px 0 #154632; }
+    .secondary-btn { background: #eee8d8; color: #4a594b; box-shadow: 0 4px 0 #d9d0bc; }
+    .auto-btn {
+      width: 100%; min-height: 46px; margin-top: 10px; padding: 9px 12px;
+      border: 2px solid #e8c55e; border-radius: 14px; background: #fff3c7;
+      color: #6b5116; font-size: 12px; font-weight: 900; cursor: pointer;
+    }
+    .auto-btn:hover:not(:disabled) { background: #ffedaa; }
+    .auto-btn:disabled { opacity: .48; cursor: not-allowed; }
+    .coop-controls {
+      display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+      padding: 10px; border: 2px solid #dfe8d3; border-radius: 16px; background: #f0f6e9;
+    }
+    .coop-controls.visible { display: grid; }
+    .player-turn {
+      min-height: 48px; padding: 7px 10px; border: 2px solid transparent; border-radius: 12px;
+      background: white; color: #4b6550; cursor: pointer; font-size: 11px; font-weight: 900;
+    }
+    .player-turn.active { border-color: #e5aa3a; background: #fff5d5; color: #684d13; }
+    .player-turn span { display: block; margin-top: 2px; font-size: 9px; font-weight: 700; opacity: .8; }
+    .team-score { grid-column: 1 / -1; color: #57705a; text-align: center; font-size: 10px; font-weight: 800; }
+    .mode-coop-note { margin: -5px 0 12px; color: #627561; font-size: 11px; font-weight: 800; }
+    .helper-note {
+      margin: 11px 1px 0; min-height: 18px; color: #738071; font-size: 11px; line-height: 1.45; font-weight: 700;
+    }
+    .helper-note strong { color: #9a5c2e; }
+
+    .menu-panel { position: sticky; top: 14px; }
+    .menu-body { padding: 13px 16px 16px; }
+    .recipe-card {
+      display: grid; grid-template-columns: 50px minmax(0,1fr); gap: 11px; align-items: center;
+      padding: 10px 11px; margin-bottom: 8px; border: 1px solid #eee5d2; border-radius: 15px; background: #fffdf8;
+    }
+    .recipe-card:last-child { margin-bottom: 0; }
+    .recipe-art { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: #f7efd9; font-size: 27px; }
+    .recipe-name { color: var(--green-dark); font-size: 13px; font-weight: 900; }
+    .recipe-ingredients { margin-top: 4px; color: #728072; font-size: 10px; line-height: 1.35; font-weight: 700; }
+    .recipe-price { margin-top: 4px; color: #a76b25; font-size: 10px; font-weight: 900; }
+    .tips {
+      margin-top: 14px; padding: 13px 14px; border-radius: 15px;
+      background: #eaf3e2; color: #416448; font-size: 11px; line-height: 1.55; font-weight: 700;
+    }
+    .tips strong { display: block; margin-bottom: 3px; color: #275638; font-size: 12px; }
+    .bottom-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 13px; }
+    .mode-label { color: #7d8378; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .07em; }
+    .quiet-btn {
+      min-height: 42px; padding: 8px 13px; border: 1px solid #ded5c0; border-radius: 12px;
+      background: #fffdf7; color: #5d675d; cursor: pointer; font-size: 11px; font-weight: 900;
+    }
+    .quiet-btn:hover { background: #f4eddd; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    .overlay {
+      position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px;
+      background: rgba(17, 43, 33, .72); backdrop-filter: blur(5px);
+    }
+    .dialog {
+      width: min(660px, 100%); max-height: min(90vh, 850px); overflow-y: auto;
+      padding: clamp(22px, 4vw, 34px); text-align: center; position: relative;
+      background: var(--paper); border: 4px solid #efcd65; border-radius: 28px; box-shadow: 0 18px 0 rgba(0,0,0,.13), 0 25px 70px rgba(0,0,0,.24);
+      animation: pop-in .24s ease-out both;
+    }
+    @keyframes pop-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+    .dialog-mark { font-size: 52px; line-height: 1.15; }
+    .dialog h2 { margin: 7px 0 8px; color: var(--green-dark); font-size: clamp(25px, 5vw, 37px); letter-spacing: -.7px; }
+    .dialog > p { max-width: 490px; margin: 0 auto 20px; color: #68776a; font-size: 14px; line-height: 1.6; }
+    .mode-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .mode-card {
+      min-height: 170px; padding: 15px 13px; text-align: left; border: 2px solid #e7ddc6; border-radius: 19px;
+      color: var(--ink); background: #fffaf0; cursor: pointer; transition: border-color .15s ease, transform .15s ease, background .15s ease;
+    }
+    .mode-card:hover { transform: translateY(-3px); border-color: #82a76c; background: #f5faef; }
+    .mode-card .mode-icon { font-size: 32px; }
+    .mode-card strong { display: block; margin: 7px 0 4px; color: var(--green-dark); font-size: 17px; }
+    .mode-card span:last-child { color: #6f7a6e; font-size: 11px; line-height: 1.45; font-weight: 700; }
+    .dialog-foot { margin-top: 18px; color: #919184; font-size: 10px; font-weight: 700; }
+    .room-code {
+      display: inline-block; margin: 3px 0 12px; padding: 10px 20px; border: 2px dashed #d2a93d;
+      border-radius: 14px; background: #fff3c7; color: #5e4714; font-size: 28px;
+      font-weight: 1000; letter-spacing: .18em;
+    }
+    .room-input {
+      width: min(320px, 100%); min-height: 48px; margin: 5px auto 10px; padding: 10px 14px;
+      display: block; border: 2px solid #dcd3bd; border-radius: 12px; background: white;
+      color: var(--ink); text-align: center; font: inherit; font-size: 18px; font-weight: 900; letter-spacing: .12em;
+    }
+    .room-error { min-height: 19px; margin: 6px 0; color: #b44632; font-size: 12px; font-weight: 800; }
+
+    .upgrade-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+    .upgrade-card {
+      padding: 15px 11px; border: 2px solid #e8dfc7; border-radius: 17px; background: #fffaf0; color: var(--ink);
+      cursor: pointer; transition: border-color .14s ease, transform .14s ease;
+    }
+    .upgrade-card:hover:not(:disabled) { border-color: #88ab68; transform: translateY(-2px); }
+    .upgrade-card:disabled { opacity: .55; cursor: not-allowed; }
+    .upgrade-card.chosen { background: #edf5e6; border-color: #528b4d; }
+    .upgrade-emoji { font-size: 30px; }
+    .upgrade-card strong { display: block; margin: 5px 0 4px; font-size: 12px; color: var(--green-dark); }
+    .upgrade-card small { display: block; min-height: 30px; color: #758073; font-size: 10px; line-height: 1.35; }
+    .upgrade-cost { display: block; margin-top: 8px; color: #9b6928; font-size: 11px; font-weight: 900; }
+    .dialog-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .dialog-actions button { min-width: 165px; }
+    .result-stats { display: flex; justify-content: center; gap: 10px; margin: 18px 0; }
+    .result-stat { min-width: 105px; padding: 12px; border-radius: 14px; background: #f5efdf; color: #758073; font-size: 11px; font-weight: 800; }
+    .result-stat strong { display: block; margin-top: 3px; color: var(--green-dark); font-size: 22px; }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; z-index: 30; transform: translate(-50%, 20px);
+      max-width: calc(100vw - 30px); padding: 12px 17px; border-radius: 14px;
+      color: white; background: var(--green-dark); box-shadow: 0 8px 24px rgba(0,0,0,.2);
+      font-size: 13px; font-weight: 900; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 900px) {
+      .game-layout { grid-template-columns: 1fr; }
+      .menu-panel { position: static; }
+      .recipe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .recipe-card { margin-bottom: 0; }
+      .tips { margin-top: 10px; }
+    }
+    @media (max-width: 620px) {
+      .app-shell { padding: 10px 10px 24px; }
+      .topbar { padding: 10px 12px; border-radius: 18px; min-height: 67px; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 39px; height: 39px; flex-basis: 39px; font-size: 21px; border-radius: 13px; }
+      .brand p { display: none; }
+      .hud { gap: 5px; }
+      .hud-pill { min-width: 51px; padding: 6px 7px; font-size: 9px; border-radius: 11px; }
+      .hud-pill strong { font-size: 15px; }
+      .welcome { margin-top: 13px; padding: 17px; grid-template-columns: 1fr; gap: 15px; border-radius: 21px; }
+      .welcome h2 { font-size: 36px; }
+      .welcome .intro { font-size: 14px; }
+      .welcome-art { min-height: 128px; }
+      .art-dish { font-size: 73px; }
+      .game-layout { gap: 13px; margin-top: 13px; }
+      .panel { border-radius: 18px; }
+      .panel-heading { padding: 13px 14px 11px; }
+      .restaurant { min-height: 380px; padding: 16px 10px 17px; }
+      .restaurant::before { top: 10px; font-size: 8px; letter-spacing: .08em; }
+      .customer-grid { gap: 7px; padding-top: 47px; }
+      .seat { min-height: 264px; padding: 10px 5px; border-radius: 15px; }
+      .guest { font-size: 42px; }
+      .guest-name { font-size: 10px; }
+      .order-bubble { padding: 6px 3px; }
+      .order-food { font-size: 21px; }
+      .order-name { font-size: 9px; }
+      .order-label { font-size: 8px; }
+      .patience-head { font-size: 8px; }
+      .seat-status { font-size: 9px; }
+      .table-edge { width: 90%; }
+      .kitchen { margin-top: 12px; }
+      .kitchen-body { padding: 12px; }
+      .kitchen-top { grid-template-columns: minmax(0,1fr) 108px; gap: 8px; }
+      .prep-box, .stove-box { padding: 10px 8px; border-radius: 14px; }
+      .slot { width: 34px; height: 36px; font-size: 19px; }
+      .ingredient-grid { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+      .ingredient { min-height: 65px; }
+      .ingredient .name { font-size: 8px; }
+      .action-btn { min-height: 48px; padding: 8px 6px; font-size: 11px; }
+      .recipe-grid { grid-template-columns: 1fr; }
+      .recipe-card { padding: 8px; }
+      .mode-options { grid-template-columns: 1fr; }
+      .mode-card { min-height: 127px; }
+      .upgrade-grid { grid-template-columns: 1fr; }
+      .upgrade-card { display: grid; grid-template-columns: 40px 1fr auto; gap: 4px 8px; align-items: center; text-align: left; padding: 9px 11px; }
+      .upgrade-emoji { grid-row: span 2; }
+      .upgrade-card strong { margin: 0; }
+      .upgrade-card small { min-height: 0; }
+      .upgrade-cost { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
+      .result-stat { min-width: 85px; padding: 10px 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🍲</div>
+        <div><h1>Warung Ajaib Nusantara</h1><p>Masak cepat, hati senang!</p></div>
+      </div>
+      <div class="hud" aria-label="Statistik permainan">
+        <div class="hud-pill"><span>LEVEL</span><strong id="hud-level">—</strong></div>
+        <div class="hud-pill coins"><span>KOIN</span><strong id="hud-coins">—</strong></div>
+        <div class="hud-pill"><span>SKOR</span><strong id="hud-score">—</strong></div>
+        <div class="hud-pill"><span id="hud-combo-label">COMBO</span><strong id="hud-combo">—</strong></div>
+        <div class="hud-pill soundless-timer" id="timer-pill"><span>SISA WAKTU</span><strong id="hud-time">03:00</strong></div>
+      </div>
+    </header>
+
+    <section class="welcome" aria-label="Selamat datang">
+      <div>
+        <div class="eyebrow">Dapur kecil, mimpi besar</div>
+        <h2>Racik rasa,<br>layani semua!</h2>
+            <p class="intro">Pilih pesanan, racik bahan dengan bantuan petunjuk, masak sampai matang, lalu antar dengan senyum. Bisa juga ajak teman main co-op di satu perangkat!</p>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <span class="art-spark one">✦</span><span class="art-spark two">✿</span><span class="art-spark three">✦</span>
+        <span class="art-dish">🍛</span>
+      </div>
+    </section>
+
+    <section class="game-layout" aria-label="Area permainan">
+      <div>
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h2>🍽️ Ruang makan</h2><div class="sub">Ketuk pelanggan untuk memilih pesanan</div></div>
+            <span class="small-badge" id="served-badge">0 / 4 pesanan</span>
+          </div>
+          <div class="restaurant">
+            <div class="string-lights" aria-hidden="true"></div>
+            <div class="customer-grid" id="customer-grid"></div>
+          </div>
+        </section>
+
+        <section class="panel kitchen">
+          <div class="panel-heading">
+            <div><h2>👩‍🍳 Dapur & kompor</h2><div class="sub">Pilih bahan sesuai resep, lalu mulai memasak</div></div>
+            <span class="small-badge" id="kitchen-badge">Pilih pelanggan</span>
+          </div>
+          <div class="kitchen-body">
+            <div class="coop-controls" id="coop-controls" aria-label="Giliran pemain">
+              <button class="player-turn" type="button" data-action="player" data-player="1" id="player-one">👩‍🍳 Pemain 1<span>Racik & masak</span></button>
+              <button class="player-turn" type="button" data-action="player" data-player="2" id="player-two">🧹 Pemain 2<span>Antar & bersihkan</span></button>
+              <div class="team-score" id="team-score">Kerja sama: 0 masakan • 0 pesanan diantar</div>
+            </div>
+            <div class="kitchen-top">
+              <div class="prep-box">
+                <div class="prep-top"><strong>Meja racik</strong><span class="selected-count" id="selected-count">0 bahan</span></div>
+                <div class="ingredient-slots" id="ingredient-slots" aria-label="Bahan terpilih"></div>
+              </div>
+              <div class="stove-box">
+                <div class="stove-emoji" id="stove-emoji" aria-hidden="true">🫕</div>
+                <strong>Kompor</strong>
+                <div class="bar-track" aria-label="Progress memasak"><div class="bar-fill" id="cook-progress" style="width:0%;background:#e77737"></div></div>
+                <div class="cook-label" id="cook-label">Siap dipakai</div>
+              </div>
+            </div>
+            <div class="ingredient-title"><strong>Bahan segar</strong><span>Ketuk bahan untuk menambah / menghapus</span></div>
+            <div class="ingredient-grid" id="ingredient-grid"></div>
+            <button class="auto-btn" id="auto-fill-button" type="button" data-action="auto-fill" disabled>✨ Bantu racik — isi bahan resep otomatis</button>
+            <div class="kitchen-actions">
+              <button class="action-btn cook-btn" id="cook-button" data-action="cook" disabled>🔥 Mulai memasak</button>
+              <button class="action-btn serve-btn" id="serve-button" data-action="serve" disabled>🍽️ Antar pesanan</button>
+            </div>
+            <p class="helper-note" id="helper-note" aria-live="polite">Pilih salah satu pelanggan dulu, lalu racik bahan sesuai resep.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="panel menu-panel">
+        <div class="panel-heading">
+          <div><h2>📖 Buku resep</h2><div class="sub">Hafalkan bahan untuk masakan favorit</div></div>
+          <span class="small-badge">Menu warung</span>
+        </div>
+        <div class="menu-body">
+          <div class="recipe-grid" id="recipe-grid"></div>
+          <div class="tips"><strong>✨ Tips jurumasak</strong>Bahan berlabel <b>RESEP</b> cocok dengan pesanan yang dipilih. Tekan <b>Bantu racik</b> untuk memilih semuanya otomatis. Di co-op, Pemain 1 memasak lalu Pemain 2 mengantar dan membersihkan.</div>
+          <div class="bottom-row">
+            <div><div class="mode-label" id="mode-label">Belum mulai</div><div class="mode-label" id="upgrade-summary" style="margin-top:4px;text-transform:none;letter-spacing:0"></div></div>
+            <button class="quiet-btn" data-action="new-game">↻ Mulai ulang</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <div id="overlay-root"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const ingredients = [
+        { id: "rice", name: "Nasi", emoji: "🍚" },
+        { id: "egg", name: "Telur", emoji: "🥚" },
+        { id: "chicken", name: "Ayam", emoji: "🍗" },
+        { id: "satay", name: "Tusuk sate", emoji: "🍢" },
+        { id: "banana", name: "Pisang", emoji: "🍌" },
+        { id: "coconut", name: "Santan", emoji: "🥥" },
+        { id: "palm", name: "Gula aren", emoji: "🧉" },
+        { id: "cendol", name: "Cendol", emoji: "🍡" },
+        { id: "noodles", name: "Mi", emoji: "🍜" },
+        { id: "chili", name: "Cabai", emoji: "🌶️" },
+        { id: "greens", name: "Sayur", emoji: "🥬" }
+      ];
+      const recipes = [
+        { id: "fried-rice", name: "Nasi Goreng", emoji: "🍛", ingredients: ["rice", "egg", "chili"], price: 18, cook: 3.2 },
+        { id: "satay", name: "Sate Ayam", emoji: "🍢", ingredients: ["chicken", "satay", "palm"], price: 22, cook: 4 },
+        { id: "cendol", name: "Es Cendol", emoji: "🥤", ingredients: ["coconut", "palm", "cendol"], price: 16, cook: 2.6 },
+        { id: "banana", name: "Pisang Goreng", emoji: "🍌", ingredients: ["banana", "coconut"], price: 15, cook: 2.8 },
+        { id: "noodle", name: "Mi Goreng", emoji: "🍜", ingredients: ["noodles", "egg", "greens"], price: 19, cook: 3.4 }
+      ];
+      const guests = [
+        { name: "Mbak Rani", face: "👩🏽‍🦱" }, { name: "Pak Budi", face: "👨🏽‍🌾" },
+        { name: "Dik Lala", face: "👧🏻" }, { name: "Kak Joko", face: "🧑🏽‍🎤" },
+        { name: "Bu Sari", face: "👩🏻‍🦳" }, { name: "Mas Dika", face: "👨🏻‍🦰" },
+        { name: "Tante Nia", face: "👩🏾" }, { name: "Om Riko", face: "👨🏾‍🦲" }
+      ];
+      const seatsCount = 3;
+      const $ = (selector) => document.querySelector(selector);
+      const root = $("#overlay-root");
+      const state = {
+        mode: null, level: 1, coins: 0, score: 0, combo: 0, bestCombo: 0,
+        served: 0, levelTarget: 4, selectedSeat: null, selectedIngredients: [],
+        cooking: false, cookProgress: 0, cookDuration: 0, cookedRecipe: null,
+        seats: Array(seatsCount).fill(null), upgrades: { stove: 0, patience: 0, tips: 0 },
+        phase: "menu", remaining: 180, spawnIn: 2.4, lastTick: 0, chosenUpgrade: null,
+        totalServed: 0, totalLost: 0, toastTimeout: null, activePlayer: 1,
+        teamCooked: 0, teamDelivered: 0
+      };
+      const online = {
+        app: null, auth: null, db: null, uid: null, roomId: null, role: 0, isHost: false,
+        stopRoom: null, stopState: null, stopInbox: null, stopDisconnect: null
+      };
+      let firebaseSdk = null;
+      let actorOverride = null;
+      let roomSyncTimer = null;
+      let roomSyncAccumulator = 0;
+      const FIREBASE_VERSION = "13.5.1";
+      const firebaseConfig = {
+        apiKey: "AIzaSyAsQIjhOKhAIsRCSJJ7Wiy0r00Dybder2U",
+        authDomain: "warung-ajaib-nusantara.firebaseapp.com",
+        databaseURL: "https://warung-ajaib-nusantara-default-rtdb.firebaseio.com",
+        projectId: "warung-ajaib-nusantara",
+        storageBucket: "warung-ajaib-nusantara.firebasestorage.app",
+        messagingSenderId: "148573629295",
+        appId: "1:148573629295:web:3a0e7576506c4fa92dd69a",
+        measurementId: "G-NXVZ6STTKE"
+      };
+
+      const byId = (id) => ingredients.find((item) => item.id === id);
+      const selectedCustomer = () => state.selectedSeat === null ? null : state.seats[state.selectedSeat];
+      const isTeamMode = () => state.mode === "coop" || state.mode === "online";
+      const currentPlayer = () => actorOverride || (state.mode === "online" ? online.role : state.mode === "coop" ? state.activePlayer : 1);
+      const isOnlineGuest = () => state.mode === "online" && !online.isHost;
+      const recipeForIngredients = (ids) => {
+        const sorted = [...ids].sort().join("|");
+        return recipes.find((recipe) => [...recipe.ingredients].sort().join("|") === sorted) || null;
+      };
+      const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+
+      async function getFirebase() {
+        if (!firebaseSdk) {
+          const base = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}`;
+          const [appSdk, authSdk, dbSdk] = await Promise.all([
+            import(`${base}/firebase-app.js`),
+            import(`${base}/firebase-auth.js`),
+            import(`${base}/firebase-database.js`)
+          ]);
+          firebaseSdk = { ...appSdk, ...authSdk, ...dbSdk };
+          online.app = firebaseSdk.initializeApp(firebaseConfig);
+          online.auth = firebaseSdk.getAuth(online.app);
+          online.db = firebaseSdk.getDatabase(online.app, firebaseConfig.databaseURL);
+        }
+        if (!online.auth.currentUser) {
+          const credential = await firebaseSdk.signInAnonymously(online.auth);
+          online.uid = credential.user.uid;
+        } else {
+          online.uid = online.auth.currentUser.uid;
+        }
+        return firebaseSdk;
+      }
+
+      function showOnlineLobby(error = "") {
+        root.innerHTML = `<div class="overlay"><section class="dialog online-lobby" role="dialog" aria-modal="true" aria-labelledby="online-title">
+          <div class="dialog-mark" aria-hidden="true">🌐🏮</div>
+          <div class="eyebrow">Main dari dua perangkat</div>
+          <h2 id="online-title">Buat atau gabung room</h2>
+          <p>Perangkat pertama membuat room. Bagikan kode 6 karakter kepada teman, lalu teman memasukkannya di perangkat kedua.</p>
+          <div class="dialog-actions">
+            <button class="action-btn serve-btn" type="button" data-action="online-create">✨ Buat room baru</button>
+          </div>
+          <div class="dialog-foot">atau gabung dengan kode teman</div>
+          <label class="sr-only" for="room-code-input">Kode room</label>
+          <input class="room-input" id="room-code-input" maxlength="6" autocomplete="off" placeholder="KODE ROOM" aria-label="Kode room 6 karakter">
+          <button class="action-btn cook-btn" type="button" data-action="online-join">🔗 Gabung room</button>
+          <div class="room-error" id="room-error" role="status">${escapeHtml(error)}</div>
+          <button class="quiet-btn" type="button" data-action="online-back">Kembali</button>
+          <div class="dialog-foot">Game online perlu koneksi internet. Main di browser modern.</div>
+        </section></div>`;
+        $("#room-code-input").addEventListener("input", (event) => {
+          event.target.value = event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+        });
+      }
+
+      function showRoomWaiting(code) {
+        root.innerHTML = `<div class="overlay"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="waiting-title">
+          <div class="dialog-mark" aria-hidden="true">📣</div>
+          <div class="eyebrow">Pemain 1 • Tuan rumah</div>
+          <h2 id="waiting-title">Bagikan kode room</h2>
+          <p>Minta teman membuka game di perangkat lain, pilih <b>Online 2 Perangkat</b>, lalu masukkan kode ini.</p>
+          <div class="room-code" id="visible-room-code">${code}</div>
+          <div class="dialog-actions"><button class="action-btn secondary-btn" type="button" data-action="copy-room">📋 Salin kode</button><button class="quiet-btn" type="button" data-action="online-leave">Batal</button></div>
+          <div class="dialog-foot">Menunggu Pemain 2 bergabung… game mulai otomatis.</div>
+        </section></div>`;
+      }
+
+      function setRoomError(message) {
+        const node = $("#room-error");
+        if (node) node.textContent = message;
+        else showOnlineLobby(message);
+      }
+
+      function makeRoomCode() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        const bytes = new Uint8Array(6);
+        crypto.getRandomValues(bytes);
+        return Array.from(bytes, (byte) => chars[byte % chars.length]).join("");
+      }
+
+      async function createOnlineRoom() {
+        try {
+          await getFirebase();
+          let roomId = "";
+          let roomRef;
+          for (let attempt = 0; attempt < 5; attempt++) {
+            roomId = makeRoomCode();
+            roomRef = firebaseSdk.ref(online.db, `rooms/${roomId}`);
+            if (!(await firebaseSdk.get(roomRef)).exists()) break;
+            roomId = "";
+          }
+          if (!roomId) throw new Error("Kode room sedang ramai. Coba lagi.");
+          await firebaseSdk.set(roomRef, { hostUid: online.uid, createdAt: Date.now() });
+          online.roomId = roomId;
+          online.role = 1;
+          online.isHost = true;
+          showRoomWaiting(roomId);
+          online.stopRoom = firebaseSdk.onValue(firebaseSdk.ref(online.db, `rooms/${roomId}/guestUid`), (snapshot) => {
+            const guestUid = snapshot.val();
+            if (guestUid && guestUid !== online.guestUid) startOnlineHost(guestUid);
+            else if (!guestUid && online.guestUid) {
+              online.guestUid = null;
+              if (online.stopInbox) { online.stopInbox(); online.stopInbox = null; }
+              toast("Pemain 2 terputus. Room tetap menunggu teman bergabung kembali.");
+            }
+          });
+        } catch (error) {
+          console.error(error);
+          setRoomError(firebaseErrorMessage(error));
+        }
+      }
+
+      async function joinOnlineRoom() {
+        const roomId = ($("#room-code-input")?.value || "").trim().toUpperCase();
+        if (!/^[A-Z0-9]{6}$/.test(roomId)) { setRoomError("Masukkan kode room 6 karakter."); return; }
+        try {
+          await getFirebase();
+          const roomRef = firebaseSdk.ref(online.db, `rooms/${roomId}`);
+          const roomSnapshot = await firebaseSdk.get(roomRef);
+          if (!roomSnapshot.exists() || !roomSnapshot.child("hostUid").exists()) {
+            setRoomError("Room tidak ditemukan. Periksa lagi kodenya.");
+            return;
+          }
+          const guestRef = firebaseSdk.ref(online.db, `rooms/${roomId}/guestUid`);
+          const claim = await firebaseSdk.runTransaction(guestRef, (current) => current == null ? online.uid : undefined);
+          if (!claim.committed) { setRoomError("Room sudah berisi dua pemain."); return; }
+          online.roomId = roomId;
+          online.role = 2;
+          online.isHost = false;
+          const disconnectRef = firebaseSdk.onDisconnect(guestRef);
+          await disconnectRef.remove();
+          online.stopDisconnect = () => disconnectRef.cancel();
+          root.innerHTML = `<div class="overlay"><section class="dialog" role="dialog" aria-modal="true">
+            <div class="dialog-mark" aria-hidden="true">🤝</div><div class="eyebrow">Pemain 2</div>
+            <h2>Berhasil bergabung!</h2><p>Menunggu tuan rumah memulai permainan…</p>
+            <div class="room-code">${roomId}</div>
+            <button class="quiet-btn" type="button" data-action="online-leave">Keluar room</button>
+          </section></div>`;
+          online.stopState = firebaseSdk.onValue(roomRef, (snapshot) => {
+            if (!snapshot.exists()) {
+              online.stopState?.();
+              Object.assign(online, { roomId: null, role: 0, isHost: false, stopState: null, stopDisconnect: null });
+              state.mode = null;
+              state.phase = "menu";
+              showOnlineLobby("Tuan rumah menutup room.");
+            } else if (snapshot.child("state").exists()) receiveOnlineState(snapshot.child("state").val());
+          }, (error) => setRoomError(firebaseErrorMessage(error)));
+        } catch (error) {
+          console.error(error);
+          setRoomError(firebaseErrorMessage(error));
+        }
+      }
+
+      function startOnlineHost(guestUid) {
+        if (!online.isHost) return;
+        online.guestUid = guestUid;
+        if (state.mode !== "online" || (state.phase !== "playing" && state.phase !== "upgrade")) startGame("online");
+        watchGuestInbox(guestUid);
+      }
+
+      function watchGuestInbox(guestUid) {
+        if (!guestUid || !online.isHost) return;
+        if (online.stopInbox) online.stopInbox();
+        online.stopInbox = firebaseSdk.onChildAdded(
+          firebaseSdk.ref(online.db, `rooms/${online.roomId}/inbox/${guestUid}`),
+          (snapshot) => {
+            const command = snapshot.val();
+            if (command) processGuestAction(command);
+            firebaseSdk.remove(snapshot.ref).catch((error) => console.warn("Tidak bisa membersihkan aksi room", error));
+          },
+          (error) => console.error("Room action listener:", error)
+        );
+        scheduleRoomSync();
+      }
+
+      function processGuestAction(command) {
+        actorOverride = 2;
+        try {
+          if (state.phase !== "playing") return;
+          if (command.type === "select-seat") selectSeat(Number(command.seat));
+          else if (command.type === "serve") serveDish();
+          else if (command.type === "clean") cleanTable(Number(command.seat));
+        } finally {
+          actorOverride = null;
+        }
+      }
+
+      async function sendOnlineAction(type, details = {}) {
+        if (!online.db || !online.roomId || online.role !== 2) return;
+        try {
+          const inbox = firebaseSdk.ref(online.db, `rooms/${online.roomId}/inbox/${online.uid}`);
+          await firebaseSdk.set(firebaseSdk.push(inbox), { type, ...details, createdAt: Date.now() });
+        } catch (error) {
+          toast(firebaseErrorMessage(error));
+        }
+      }
+
+      function encodeOnlineState() {
+        const data = { ...state };
+        data.seats = state.seats.map((seat) => seat || false);
+        data.selectedSeat = state.selectedSeat === null ? -1 : state.selectedSeat;
+        data.selectedIngredients = state.selectedIngredients.length ? state.selectedIngredients : false;
+        data.cookedRecipe = state.cookedRecipe || false;
+        data.chosenUpgrade = state.chosenUpgrade || "";
+        delete data.lastTick;
+        delete data.toastTimeout;
+        return data;
+      }
+
+      function receiveOnlineState(data) {
+        const previousPhase = state.phase;
+        const decoded = { ...data };
+        decoded.seats = Array.from({ length: seatsCount }, (_, index) => data.seats?.[index] || null);
+        decoded.selectedSeat = Number(data.selectedSeat) < 0 || data.selectedSeat == null ? null : Number(data.selectedSeat);
+        decoded.selectedIngredients = Array.isArray(data.selectedIngredients) ? data.selectedIngredients.filter(Boolean) : [];
+        decoded.cookedRecipe = data.cookedRecipe || null;
+        decoded.chosenUpgrade = data.chosenUpgrade || null;
+        Object.assign(state, decoded);
+        state.lastTick = performance.now();
+        renderGame();
+        if (state.phase === "upgrade" && previousPhase !== "upgrade") showUpgradeDialog();
+        else if (state.phase === "playing" && previousPhase !== "playing") root.innerHTML = "";
+      }
+
+      function scheduleRoomSync() {
+        if (!online.isHost || !online.db || !online.roomId || state.mode !== "online") return;
+        clearTimeout(roomSyncTimer);
+        roomSyncTimer = setTimeout(() => {
+          firebaseSdk.set(firebaseSdk.ref(online.db, `rooms/${online.roomId}/state`), encodeOnlineState())
+            .catch((error) => console.error("Gagal menyinkronkan game:", error));
+        }, 90);
+      }
+
+      function firebaseErrorMessage(error) {
+        const code = error?.code || "";
+        if (code.includes("permission-denied")) return "Izin database ditolak. Periksa Firebase Database Rules.";
+        if (code.includes("auth/operation-not-allowed")) return "Aktifkan Anonymous sign-in di Firebase Authentication.";
+        if (code.includes("network")) return "Tidak tersambung. Periksa koneksi internet.";
+        return error?.message || "Terjadi masalah saat menyambungkan ke Firebase.";
+      }
+
+      async function leaveOnlineRoom() {
+        state.phase = "menu";
+        state.mode = null;
+        clearTimeout(roomSyncTimer);
+        try {
+          if (online.stopRoom) online.stopRoom();
+          if (online.stopState) online.stopState();
+          if (online.stopInbox) online.stopInbox();
+          if (online.stopDisconnect) await online.stopDisconnect();
+          if (online.db && online.roomId) {
+            if (online.isHost) await firebaseSdk.remove(firebaseSdk.ref(online.db, `rooms/${online.roomId}`));
+            else if (online.uid) await firebaseSdk.remove(firebaseSdk.ref(online.db, `rooms/${online.roomId}/guestUid`));
+          }
+        } catch (error) { console.warn("Gagal keluar room:", error); }
+        Object.assign(online, { roomId: null, role: 0, isHost: false, guestUid: null, stopRoom: null, stopState: null, stopInbox: null, stopDisconnect: null });
+        showModeDialog();
+      }
+
+      function renderRecipes() {
+        $("#recipe-grid").innerHTML = recipes.map((recipe) => `
+          <div class="recipe-card">
+            <div class="recipe-art" aria-hidden="true">${recipe.emoji}</div>
+            <div>
+              <div class="recipe-name">${recipe.name}</div>
+              <div class="recipe-ingredients">${recipe.ingredients.map((id) => byId(id).emoji + " " + byId(id).name).join(" · ")}</div>
+              <div class="recipe-price">🪙 ${recipe.price} koin • ${recipe.cook.toFixed(1)} dtk</div>
+            </div>
+          </div>`).join("");
+      }
+
+      function renderIngredients() {
+        const locked = state.phase !== "playing" || state.cooking || !!state.cookedRecipe || (isTeamMode() && currentPlayer() !== 1);
+        const targetRecipe = selectedCustomer()?.recipe;
+        $("#ingredient-grid").innerHTML = ingredients.map((item) => {
+          const picked = state.selectedIngredients.includes(item.id);
+          const suggested = targetRecipe?.ingredients.includes(item.id);
+          const classes = ["ingredient", picked && "selected", suggested && "suggested"].filter(Boolean).join(" ");
+          return `<button class="${classes}" type="button" data-action="ingredient" data-id="${item.id}" aria-pressed="${picked}" aria-label="${byId(item.id).name}${suggested ? `, bahan untuk ${targetRecipe.name}` : ""}" ${locked ? "disabled" : ""}>
+            <span class="emoji" aria-hidden="true">${item.emoji}</span><span class="name">${item.name}</span>
+          </button>`;
+        }).join("");
+        const maxSlots = 3;
+        $("#ingredient-slots").innerHTML = state.selectedIngredients.map((id) =>
+          `<span class="slot filled" aria-label="${escapeHtml(byId(id).name)}">${byId(id).emoji}</span>`
+        ).join("") + Array(Math.max(0, maxSlots - state.selectedIngredients.length)).fill('<span class="slot" aria-hidden="true"></span>').join("");
+        $("#selected-count").textContent = `${state.selectedIngredients.length} bahan`;
+      }
+
+      function seatMarkup(seat, index) {
+        if (!seat) return `<div class="seat empty" aria-label="Kursi ${index + 1} kosong"><span class="empty-icon" aria-hidden="true">🪑</span><p>Menunggu tamu</p></div>`;
+        if (seat.dirty) return `<div class="seat empty" aria-label="Meja ${index + 1} kotor">
+          <span class="empty-icon" aria-hidden="true">🧹</span><span class="dirty-tag">Meja kotor</span>
+          <button type="button" class="clean-btn" data-action="clean" data-seat="${index}" ${isTeamMode() && currentPlayer() !== 2 ? "disabled" : ""}>🧽 Bersihkan</button>
+        </div>`;
+        const active = state.selectedSeat === index;
+        const patience = Math.max(0, Math.min(100, seat.patience / seat.maxPatience * 100));
+        const anxious = patience < 50 ? "is-impatient" : "";
+        const urgent = patience < 25 ? "is-urgent" : "";
+        const status = seat.patience < 20 ? "Aduh, lapar sekali!" : seat.patience < 45 ? "Mulai tidak sabar…" : "Sedang menunggu";
+        return `<button type="button" class="seat ${active ? "active" : ""} ${anxious} ${urgent}" data-action="select-seat" data-seat="${index}" aria-pressed="${active}" aria-label="Pilih pesanan ${seat.recipe.name} dari ${seat.guest.name}">
+          <div class="guest" aria-hidden="true">${seat.guest.face}</div>
+          <div class="guest-name">${seat.guest.name}</div>
+          <div class="order-bubble"><div class="order-food" aria-hidden="true">${seat.recipe.emoji}</div><div class="order-name">${seat.recipe.name}</div><div class="order-label">pesan satu</div></div>
+          <div class="patience-head"><span>Kesabaran</span><span>${Math.ceil(seat.patience)} dtk</span></div>
+          <div class="bar-track"><div class="bar-fill patience-fill" data-seat="${index}" style="width:${patience}%"></div></div>
+          <div class="seat-status">${status}</div>
+        </button>`;
+      }
+
+      function renderSeats() {
+        $("#customer-grid").innerHTML = state.seats.map(seatMarkup).join("");
+      }
+
+      function renderGame() {
+        $("#hud-level").textContent = state.phase === "menu" ? "—" : state.level;
+        $("#hud-coins").textContent = state.phase === "menu" ? "—" : state.coins;
+        $("#hud-score").textContent = state.phase === "menu" ? "—" : state.score;
+        $("#hud-combo").textContent = state.phase === "menu" ? "—" : `${state.combo}×`;
+        $("#hud-combo-label").textContent = "COMBO";
+        $("#served-badge").textContent = `${state.served} / ${state.levelTarget} pesanan`;
+        $("#mode-label").textContent = state.mode ? (state.mode === "calm" ? "🌿 Mode Santai" : state.mode === "coop" ? "🤝 Co-op Lokal • 2 pemain" : state.mode === "online" ? "🌐 Online • 2 perangkat" : "⏱️ Mode Cepat • 3 menit") : "Belum mulai";
+        const upgrades = [];
+        if (state.upgrades.stove) upgrades.push(`Kompor Lv.${state.upgrades.stove}`);
+        if (state.upgrades.patience) upgrades.push(`Sabar Lv.${state.upgrades.patience}`);
+        if (state.upgrades.tips) upgrades.push(`Bonus Lv.${state.upgrades.tips}`);
+        $("#upgrade-summary").textContent = upgrades.join(" · ");
+        $("#timer-pill").style.display = state.mode === "fast" ? "block" : "none";
+        if (state.mode === "fast") $("#hud-time").textContent = formatTime(state.remaining);
+        $("#coop-controls").classList.toggle("visible", isTeamMode() && state.phase === "playing");
+        const shownPlayer = state.mode === "online" ? online.role : state.activePlayer;
+        $("#player-one").classList.toggle("active", shownPlayer === 1);
+        $("#player-two").classList.toggle("active", shownPlayer === 2);
+        $("#player-one").disabled = state.mode === "online";
+        $("#player-two").disabled = state.mode === "online";
+        $("#player-one").setAttribute("aria-pressed", String(shownPlayer === 1));
+        $("#player-two").setAttribute("aria-pressed", String(shownPlayer === 2));
+        $("#team-score").textContent = `Kerja sama: ${state.teamCooked} masakan • ${state.teamDelivered} pesanan diantar`;
+        renderSeats();
+        renderIngredients();
+        updateKitchen();
+        updateDynamicBars();
+        scheduleRoomSync();
+      }
+
+      function updateKitchen() {
+        const customer = selectedCustomer();
+        const recipe = recipeForIngredients(state.selectedIngredients);
+        const isCooker = !isTeamMode() || currentPlayer() === 1;
+        const isServer = !isTeamMode() || currentPlayer() === 2;
+        const canCook = state.phase === "playing" && isCooker && !state.cooking && !state.cookedRecipe && !!customer && !!recipe;
+        $("#cook-button").disabled = !canCook;
+        $("#serve-button").disabled = state.phase !== "playing" || !isServer || !state.cookedRecipe || !customer;
+        $("#cook-button").textContent = state.cooking ? "⏳ Sedang memasak…" : isTeamMode() && !isCooker ? "👩‍🍳 Giliran Pemain 1" : "🔥 Mulai memasak";
+        $("#serve-button").textContent = state.cookedRecipe ? `🍽️ Antar ${state.cookedRecipe.name}` : "🍽️ Antar pesanan";
+        const autoFill = $("#auto-fill-button");
+        autoFill.disabled = state.phase !== "playing" || !isCooker || !customer || state.cooking || !!state.cookedRecipe;
+        autoFill.textContent = isTeamMode() && !isCooker ? "✨ Bantu racik saat giliran Pemain 1" : "✨ Bantu racik — isi bahan resep otomatis";
+        $("#kitchen-badge").textContent = !customer ? "Pilih pelanggan" : state.cookedRecipe ? "Siap diantar!" : `Pesanan: ${customer.recipe.name}`;
+        $("#cook-label").textContent = state.cooking ? `${Math.floor(state.cookProgress)}% matang` : state.cookedRecipe ? "Matang sempurna!" : "Siap dipakai";
+        $("#cook-progress").style.width = `${state.cooking ? state.cookProgress : state.cookedRecipe ? 100 : 0}%`;
+        $("#cook-progress").style.background = state.cookedRecipe ? "#73ad58" : "#e77737";
+        $("#stove-emoji").textContent = state.cooking ? "🍳" : "🫕";
+        const note = $("#helper-note");
+        if (state.cookedRecipe) {
+          note.innerHTML = isTeamMode() && !isServer
+            ? `Masakan <strong>${state.cookedRecipe.name}</strong> matang. Sekarang giliran Pemain 2 untuk mengantar!`
+            : `Masakan <strong>${state.cookedRecipe.name}</strong> sudah matang. Antar ke pelanggan yang dipilih!`;
+        } else if (isTeamMode() && !isCooker) {
+          note.textContent = state.cooking ? "Pemain 1 sedang memasak. Pemain 2 bisa pilih pelanggan atau bersihkan meja." : "Pemain 2: pilih pelanggan yang makanannya sudah matang, atau bersihkan meja.";
+        } else if (!customer) {
+          note.textContent = "Pilih salah satu pelanggan dulu, lalu racik bahan sesuai resep.";
+        } else if (state.cooking) {
+          note.textContent = `Masakan untuk ${customer.guest.name} sedang dimasak. Tunggu sampai progress penuh!`;
+        } else if (state.selectedIngredients.length === 0) {
+          note.innerHTML = `Pesanan <strong>${customer.recipe.name}</strong>. Cek buku resep, lalu pilih bahan-bahannya.`;
+        } else if (!recipe) {
+          note.textContent = "Hmm, racikan ini belum cocok dengan resep. Hapus atau tambahkan bahan yang tepat.";
+        } else if (recipe.id !== customer.recipe.id) {
+          note.innerHTML = `Bahan ini jadi <strong>${recipe.name}</strong>, tapi pelanggan meminta <strong>${customer.recipe.name}</strong>.`;
+        } else {
+          note.innerHTML = `Pas sekali! Bahan untuk <strong>${recipe.name}</strong> sudah lengkap. Mulai memasak!`;
+        }
+      }
+
+      function updateDynamicBars() {
+        document.querySelectorAll(".patience-fill").forEach((bar) => {
+          const seat = state.seats[Number(bar.dataset.seat)];
+          if (!seat || seat.dirty) return;
+          const pct = Math.max(0, Math.min(100, seat.patience / seat.maxPatience * 100));
+          bar.style.width = `${pct}%`;
+          const card = bar.closest(".seat");
+          card.classList.toggle("is-impatient", pct < 50);
+          card.classList.toggle("is-urgent", pct < 25);
+          const head = card.querySelector(".patience-head span:last-child");
+          if (head) head.textContent = `${Math.ceil(seat.patience)} dtk`;
+          const status = card.querySelector(".seat-status");
+          if (status) status.textContent = pct < 20 ? "Aduh, lapar sekali!" : pct < 45 ? "Mulai tidak sabar…" : "Sedang menunggu";
+        });
+        if (state.cooking) {
+          $("#cook-progress").style.width = `${state.cookProgress}%`;
+          $("#cook-label").textContent = `${Math.floor(state.cookProgress)}% matang`;
+        }
+        if (state.mode === "fast" && state.phase === "playing") $("#hud-time").textContent = formatTime(state.remaining);
+      }
+
+      function formatTime(seconds) {
+        const n = Math.max(0, Math.ceil(seconds));
+        return `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
+      }
+
+      function showModeDialog() {
+        state.phase = "menu";
+        state.mode = null;
+        root.innerHTML = `<div class="overlay"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+          <div class="dialog-mark" aria-hidden="true">🍲✨</div>
+          <div class="eyebrow">Selamat datang di warung</div>
+          <h2 id="dialog-title">Pilih cara bermain</h2>
+          <p>Siapkan masakan Nusantara dan kumpulkan koin. Pilih santai, tantangan cepat, atau kerja sama dengan teman di satu perangkat.</p>
+          <div class="mode-options">
+            <button class="mode-card" type="button" data-action="start" data-mode="calm">
+              <span class="mode-icon" aria-hidden="true">🌿</span><strong>Mode Santai</strong>
+              <span>Main tanpa batas waktu. Pelanggan tetap menunggu, jadi masaklah dengan tenang. Tidak ada kondisi kalah!</span>
+            </button>
+            <button class="mode-card" type="button" data-action="start" data-mode="fast">
+              <span class="mode-icon" aria-hidden="true">⚡</span><strong>Mode Cepat</strong>
+              <span>Tantangan 3 menit. Racik otomatis tersedia kalau ingin bermain lebih mudah.</span>
+            </button>
+            <button class="mode-card" type="button" data-action="start" data-mode="coop">
+              <span class="mode-icon" aria-hidden="true">🤝</span><strong>Co-op 2 Pemain</strong>
+              <span>Main bersama di satu layar. Pemain 1 memasak; Pemain 2 mengantar dan membersihkan.</span>
+            </button>
+            <button class="mode-card" type="button" data-action="online-menu">
+              <span class="mode-icon" aria-hidden="true">🌐</span><strong>Online 2 Perangkat</strong>
+              <span>Buat room di perangkat pertama, lalu masukkan kodenya di perangkat kedua.</span>
+            </button>
+          </div>
+          <div class="dialog-foot">Online memakai Firebase dan koneksi internet • Bisa dimainkan dengan mouse atau layar sentuh</div>
+        </section></div>`;
+        renderGame();
+      }
+
+      function startGame(mode) {
+        Object.assign(state, {
+          mode, level: 1, coins: 30, score: 0, combo: 0, bestCombo: 0, served: 0,
+          levelTarget: 4, selectedSeat: null, selectedIngredients: [], cooking: false,
+          cookProgress: 0, cookDuration: 0, cookedRecipe: null, seats: Array(seatsCount).fill(null),
+          upgrades: { stove: 0, patience: 0, tips: 0 }, phase: "playing", remaining: 180,
+          spawnIn: .5, lastTick: performance.now(), chosenUpgrade: null, totalServed: 0, totalLost: 0,
+          activePlayer: 1, teamCooked: 0, teamDelivered: 0
+        });
+        root.innerHTML = "";
+        renderGame();
+        spawnCustomer();
+        toast(mode === "calm" ? "Mode Santai dimulai. Selamat memasak!" : mode === "coop" ? "Co-op dimulai! Pemain 1, mulai racik pesanan." : mode === "online" ? "Pemain 1 mulai memasak. Pemain 2 siap melayani!" : "3 menit dimulai! Gas, jurumasak!");
+        state.lastTick = performance.now();
+      }
+
+      function spawnCustomer() {
+        if (state.phase !== "playing") return;
+        const seatIndex = state.seats.findIndex((seat) => seat === null);
+        if (seatIndex < 0) return;
+        const recipe = recipes[Math.floor(Math.random() * recipes.length)];
+        const guest = guests[Math.floor(Math.random() * guests.length)];
+        const maxPatience = 50 + state.upgrades.patience * 12 + Math.min(state.level * 2, 14);
+        state.seats[seatIndex] = { recipe, guest, patience: maxPatience, maxPatience, dirty: false };
+        if (state.selectedSeat === null) state.selectedSeat = seatIndex;
+        renderGame();
+      }
+
+      function selectSeat(index) {
+        const seat = state.seats[index];
+        if (!seat || seat.dirty || state.phase !== "playing") return;
+        state.selectedSeat = index;
+        if (state.cookedRecipe && state.cookedRecipe.id !== seat.recipe.id) {
+          toast(`Masakan ini untuk ${state.cookedRecipe.name}. Pilih pelanggan yang memesannya.`);
+        }
+        renderGame();
+      }
+
+      function toggleIngredient(id) {
+        if (state.phase !== "playing" || state.cooking || state.cookedRecipe) return;
+        if (isTeamMode() && currentPlayer() !== 1) { toast("Bahan dan kompor tugas Pemain 1."); return; }
+        if (!selectedCustomer()) { toast("Pilih pelanggan sebelum menyiapkan bahan."); return; }
+        const index = state.selectedIngredients.indexOf(id);
+        if (index >= 0) state.selectedIngredients.splice(index, 1);
+        else if (state.selectedIngredients.length >= 3) { toast("Meja racik hanya muat 3 bahan."); return; }
+        else state.selectedIngredients.push(id);
+        renderGame();
+      }
+
+      function autoFillIngredients() {
+        const customer = selectedCustomer();
+        if (!customer || state.phase !== "playing" || state.cooking || state.cookedRecipe) return;
+        if (isTeamMode() && currentPlayer() !== 1) { toast("Bahan dan kompor tugas Pemain 1."); return; }
+        state.selectedIngredients = [...customer.recipe.ingredients];
+        renderGame();
+        toast(`${customer.recipe.name}: bahan resep sudah siap!`);
+      }
+
+      function changePlayer(player) {
+        if (state.mode !== "coop" || state.phase !== "playing" || (player !== 1 && player !== 2)) return;
+        state.activePlayer = player;
+        renderGame();
+        toast(player === 1 ? "Pemain 1: siapkan dan masak pesanan." : "Pemain 2: antar makanan dan bersihkan meja.");
+      }
+
+      function beginCooking() {
+        const customer = selectedCustomer();
+        const recipe = recipeForIngredients(state.selectedIngredients);
+        if (isTeamMode() && currentPlayer() !== 1) { toast("Kompor tugas Pemain 1."); return; }
+        if (!customer || !recipe || state.phase !== "playing" || state.cooking) return;
+        if (recipe.id !== customer.recipe.id) {
+          toast(`Resepnya ${customer.recipe.name}! Periksa buku resep.`);
+          return;
+        }
+        state.cooking = true;
+        state.cookProgress = 0;
+        const speedFactor = Math.max(.55, 1 - state.upgrades.stove * .15);
+        state.cookDuration = recipe.cook * speedFactor;
+        renderGame();
+        toast(`${recipe.name} mulai dimasak!`);
+      }
+
+      function serveDish() {
+        const customer = selectedCustomer();
+        if (isTeamMode() && currentPlayer() !== 2) { toast("Antar pesanan adalah tugas Pemain 2."); return; }
+        if (!customer || !state.cookedRecipe || state.phase !== "playing") return;
+        if (customer.recipe.id !== state.cookedRecipe.id) {
+          toast(`Pilih pelanggan yang memesan ${state.cookedRecipe.name}.`);
+          return;
+        }
+        const speedBonus = customer.patience / customer.maxPatience > .65 ? 5 : 0;
+        const comboBonus = Math.min(state.combo, 8) * 2;
+        const reward = state.cookedRecipe.price + state.upgrades.tips * 4 + speedBonus + comboBonus;
+        state.coins += reward;
+        state.score += 100 + speedBonus * 4 + comboBonus * 5;
+        state.served++;
+        state.totalServed++;
+        if (isTeamMode()) state.teamDelivered++;
+        state.combo++;
+        state.bestCombo = Math.max(state.bestCombo, state.combo);
+        const index = state.selectedSeat;
+        state.seats[index] = { dirty: true };
+        state.selectedSeat = null;
+        state.selectedIngredients = [];
+        state.cookedRecipe = null;
+        toast(`Mantap! +${reward} koin${speedBonus ? " • bonus cepat!" : ""}`);
+        if (state.served >= state.levelTarget) {
+          state.phase = "upgrade";
+          setTimeout(showUpgradeDialog, 450);
+        }
+        renderGame();
+      }
+
+      function cleanTable(index) {
+        if (isTeamMode() && currentPlayer() !== 2) { toast("Bersihkan meja adalah tugas Pemain 2."); return; }
+        if (!state.seats[index] || !state.seats[index].dirty || state.phase !== "playing") return;
+        state.seats[index] = null;
+        state.combo = Math.max(0, state.combo - 1);
+        if (state.selectedSeat === index) state.selectedSeat = null;
+        renderGame();
+        toast("Meja bersih! Siap menerima tamu baru.");
+        if (state.seats.filter(Boolean).length < seatsCount) state.spawnIn = Math.min(state.spawnIn, 1);
+      }
+
+      const upgradesList = [
+        { id: "stove", emoji: "🔥", name: "Kompor Gesit", desc: "Masak 15% lebih cepat setiap level.", cost: 35 },
+        { id: "patience", emoji: "💚", name: "Tamu Penyabar", desc: "Kesabaran tamu bertambah 12 detik.", cost: 30 },
+        { id: "tips", emoji: "🪙", name: "Toples Tip", desc: "Bonus 4 koin untuk setiap pesanan.", cost: 40 }
+      ];
+      function showUpgradeDialog() {
+        if (state.phase !== "upgrade") return;
+        if (!isOnlineGuest()) state.chosenUpgrade = null;
+        root.innerHTML = `<div class="overlay"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+          <div class="dialog-mark" aria-hidden="true">🎉🏮</div>
+          <div class="eyebrow">Warung naik kelas!</div>
+          <h2 id="dialog-title">Level ${state.level} selesai!</h2>
+          <p>${isOnlineGuest() ? "Pemain 1 memilih peningkatan untuk tim. Tunggu sebentar, ya!" : "Pelanggan kenyang dan senang. Pilih satu peningkatan untuk membantu warung di level berikutnya."}</p>
+          <div class="result-stats">
+            <div class="result-stat">Pesanan selesai<strong>${state.served}</strong></div>
+            <div class="result-stat">Skor<strong>${state.score}</strong></div>
+            <div class="result-stat">Koin<strong>🪙 ${state.coins}</strong></div>
+          </div>
+          <div class="upgrade-grid">${upgradesList.map((item) => {
+            const maxed = state.upgrades[item.id] >= 3;
+            return `<button type="button" class="upgrade-card" data-action="upgrade" data-id="${item.id}" ${isOnlineGuest() || maxed || state.coins < item.cost ? "disabled" : ""}>
+              <span class="upgrade-emoji" aria-hidden="true">${item.emoji}</span>
+              <strong>${item.name} ${state.upgrades[item.id] ? `Lv.${state.upgrades[item.id]}` : ""}</strong>
+              <small>${maxed ? "Sudah maksimal!" : item.desc}</small>
+              <span class="upgrade-cost">${maxed ? "MAKS" : `🪙 ${item.cost}`}</span>
+            </button>`;
+          }).join("")}</div>
+          <div class="dialog-actions">
+            <button class="action-btn secondary-btn" type="button" data-action="skip-upgrade" ${isOnlineGuest() ? "disabled" : ""}>Lanjut tanpa upgrade</button>
+            <button class="action-btn serve-btn" type="button" data-action="continue-level" id="continue-button" ${isOnlineGuest() ? "disabled" : "disabled"}>Lanjut level berikutnya</button>
+          </div>
+          <div class="dialog-foot">${isOnlineGuest() ? "Tuan rumah mengatur upgrade untuk kedua pemain." : "Pilih peningkatan jika punya cukup koin. Pilihan tidak bisa dibatalkan."}</div>
+        </section></div>`;
+      }
+
+      function chooseUpgrade(id, button) {
+        if (isOnlineGuest()) return;
+        const upgrade = upgradesList.find((item) => item.id === id);
+        if (!upgrade || state.coins < upgrade.cost || state.upgrades[id] >= 3) return;
+        if (state.chosenUpgrade) return;
+        state.coins -= upgrade.cost;
+        state.upgrades[id]++;
+        state.chosenUpgrade = id;
+        document.querySelectorAll(".upgrade-card").forEach((card) => card.disabled = true);
+        button.classList.add("chosen");
+        button.querySelector(".upgrade-cost").textContent = "✓ Dipilih";
+        $("#continue-button").disabled = false;
+        $("#continue-button").textContent = "Lanjutkan!";
+        $("#hud-coins").textContent = state.coins;
+        scheduleRoomSync();
+      }
+
+      function continueLevel() {
+        if (isOnlineGuest()) return;
+        state.level++;
+        state.served = 0;
+        state.levelTarget = Math.min(4 + Math.floor((state.level - 1) / 2), 7);
+        state.phase = "playing";
+        if (state.mode === "coop") state.activePlayer = 1;
+        state.selectedSeat = null;
+        state.selectedIngredients = [];
+        state.cookedRecipe = null;
+        state.cooking = false;
+        state.seats = Array(seatsCount).fill(null);
+        state.spawnIn = .7;
+        root.innerHTML = "";
+        renderGame();
+        toast(`Level ${state.level}! Pesanan lebih ramai, semangat!`);
+        state.lastTick = performance.now();
+      }
+
+      function finishGame() {
+        if (state.phase !== "playing") return;
+        state.phase = "over";
+        state.cooking = false;
+        renderGame();
+        root.innerHTML = `<div class="overlay"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+          <div class="dialog-mark" aria-hidden="true">${state.totalServed >= 8 ? "🏆" : "⏰"}</div>
+          <div class="eyebrow">Waktu habis • Warung tutup</div>
+          <h2 id="dialog-title">${state.totalServed >= 8 ? "Hebat, jurumasak!" : "Kerja bagus!"}</h2>
+          <p>Kamu sudah melayani banyak pelanggan. Yuk, coba lagi dan pecahkan rekor skormu!</p>
+          <div class="result-stats">
+            <div class="result-stat">Total pesanan<strong>${state.totalServed}</strong></div>
+            <div class="result-stat">Skor akhir<strong>${state.score}</strong></div>
+            <div class="result-stat">Combo terbaik<strong>${state.bestCombo}×</strong></div>
+          </div>
+          <div class="dialog-actions">
+            <button class="action-btn secondary-btn" type="button" data-action="back-menu">Kembali ke menu</button>
+            <button class="action-btn serve-btn" type="button" data-action="restart-fast">Main lagi • Cepat</button>
+          </div>
+        </section></div>`;
+      }
+
+      function toast(message) {
+        const node = $("#toast");
+        node.textContent = message;
+        node.classList.add("show");
+        clearTimeout(state.toastTimeout);
+        state.toastTimeout = setTimeout(() => node.classList.remove("show"), 2100);
+      }
+
+      function handleClick(event) {
+        const button = event.target.closest("[data-action]");
+        if (!button || button.disabled) return;
+        const action = button.dataset.action;
+        if (state.mode === "online" && !online.isHost) {
+          if (action === "select-seat") sendOnlineAction("select-seat", { seat: Number(button.dataset.seat) });
+          else if (action === "serve") sendOnlineAction("serve");
+          else if (action === "clean") sendOnlineAction("clean", { seat: Number(button.dataset.seat) });
+          else if (action === "new-game" || action === "online-leave") leaveOnlineRoom();
+          return;
+        }
+        if (action === "start") startGame(button.dataset.mode);
+        else if (action === "online-menu") showOnlineLobby();
+        else if (action === "online-create") createOnlineRoom();
+        else if (action === "online-join") joinOnlineRoom();
+        else if (action === "online-back") showModeDialog();
+        else if (action === "online-leave") leaveOnlineRoom();
+        else if (action === "copy-room") {
+          navigator.clipboard?.writeText(online.roomId).then(() => toast("Kode room berhasil disalin!")).catch(() => toast(`Kode room: ${online.roomId}`));
+        }
+        else if (action === "ingredient") toggleIngredient(button.dataset.id);
+        else if (action === "auto-fill") autoFillIngredients();
+        else if (action === "player") changePlayer(Number(button.dataset.player));
+        else if (action === "select-seat") selectSeat(Number(button.dataset.seat));
+        else if (action === "clean") cleanTable(Number(button.dataset.seat));
+        else if (action === "cook") beginCooking();
+        else if (action === "serve") serveDish();
+        else if (action === "upgrade") chooseUpgrade(button.dataset.id, button);
+        else if (action === "continue-level" || action === "skip-upgrade") continueLevel();
+        else if (action === "new-game" || action === "back-menu") state.mode === "online" ? leaveOnlineRoom() : showModeDialog();
+        else if (action === "restart-fast") startGame("fast");
+      }
+
+      document.addEventListener("click", handleClick);
+      function tick(now) {
+        const dt = Math.min(.25, Math.max(0, (now - state.lastTick) / 1000));
+        state.lastTick = now;
+        if (state.mode === "online" && !online.isHost) {
+          updateDynamicBars();
+          requestAnimationFrame(tick);
+          return;
+        }
+        if (state.phase === "playing") {
+          if (state.mode === "fast") {
+            state.remaining = Math.max(0, state.remaining - dt);
+            if (state.remaining <= 0) { finishGame(); return; }
+          }
+          if (state.cooking) {
+            state.cookProgress = Math.min(100, state.cookProgress + dt / state.cookDuration * 100);
+            if (state.cookProgress >= 100) {
+              state.cooking = false;
+              state.cookedRecipe = recipeForIngredients(state.selectedIngredients);
+              if (isTeamMode() && state.cookedRecipe) state.teamCooked++;
+              renderGame();
+              if (state.cookedRecipe) toast(`${state.cookedRecipe.name} matang! Siap diantar.`);
+            }
+          }
+          let patienceExpired = false;
+          state.seats.forEach((seat, index) => {
+            if (!seat || seat.dirty) return;
+            seat.patience -= dt * (state.mode === "calm" || isTeamMode() ? .45 : 1);
+            if (seat.patience <= 0) {
+              if (state.mode === "calm" || isTeamMode()) {
+                seat.patience = 1;
+              } else {
+                state.seats[index] = { dirty: true };
+                state.totalLost++;
+                state.combo = 0;
+                if (state.selectedSeat === index) {
+                  state.selectedSeat = null;
+                  state.selectedIngredients = [];
+                  if (state.cookedRecipe) state.cookedRecipe = null;
+                  if (state.cooking) {
+                    state.cooking = false;
+                    state.cookProgress = 0;
+                  }
+                }
+                patienceExpired = true;
+                toast("Pelanggan pergi. Bersihkan mejanya, ya!");
+              }
+            }
+          });
+          state.spawnIn -= dt;
+          if (state.spawnIn <= 0 && state.seats.some((seat) => seat === null)) {
+            spawnCustomer();
+            state.spawnIn = Math.max(3.2, 6.3 - state.level * .35) + Math.random() * 1.7;
+          }
+          if (patienceExpired) renderGame();
+          updateDynamicBars();
+          if (state.mode === "online") {
+            roomSyncAccumulator += dt;
+            if (roomSyncAccumulator >= .4) {
+              roomSyncAccumulator = 0;
+              scheduleRoomSync();
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      renderRecipes();
+      renderGame();
+      showModeDialog();
+      requestAnimationFrame((now) => { state.lastTick = now; requestAnimationFrame(tick); });
+    })();
+  </script>
+</body>
+</html>
